@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -36,7 +37,7 @@
   nav {
     position: fixed;
     top: 0; left: 0; right: 0;
-    background: rgba(245, 245, 220, 0.92);
+    background: rgba(245, 245, 220, 0.95);
     backdrop-filter: blur(12px);
     z-index: 1000;
     padding: 10px 24px;
@@ -51,7 +52,6 @@
     font-size: 1.15rem;
     font-weight: 900;
     color: var(--accent-dark);
-    letter-spacing: 0.5px;
   }
   .logo span { color: var(--accent); }
 
@@ -61,7 +61,7 @@
     gap: 14px;
     flex-wrap: wrap;
     justify-content: flex-end;
-    max-width: 75%;
+    max-width: 78%;
   }
 
   .nav-links a {
@@ -69,105 +69,93 @@
     color: var(--dark);
     font-size: 0.72rem;
     font-weight: 500;
-    letter-spacing: 0.3px;
     transition: color 0.3s;
-    position: relative;
   }
   .nav-links a:hover { color: var(--accent); }
-  .nav-links a::after {
-    content: '';
-    position: absolute;
-    bottom: -4px; left: 0;
-    width: 0; height: 2px;
-    background: var(--accent);
-    transition: width 0.3s;
-  }
-  .nav-links a:hover::after { width: 100%; }
 
-  /* WELCOME / HERO - NARROW & COMPACT */
+  /* WELCOME - NARROW */
   .welcome {
-    padding: 90px 20px 40px;
+    padding: 80px 20px 30px;
     background: linear-gradient(135deg, var(--mint) 0%, var(--cream) 50%, var(--tea) 100%);
-    text-align: center;
     position: relative;
     overflow: hidden;
   }
 
-  .welcome::before {
-    content: '';
-    position: absolute;
-    top: -20%; right: -10%;
-    width: 350px; height: 350px;
-    background: radial-gradient(circle, var(--tea) 0%, transparent 70%);
-    border-radius: 50%;
-    opacity: 0.5;
-  }
-
-  .welcome-content {
+  .welcome-inner {
     position: relative;
     z-index: 2;
-    max-width: 620px;
+    max-width: 1000px;
     margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.6fr 1fr;
+    gap: 16px;
+    align-items: center;
   }
 
-  .welcome-icon {
-    width: 80px;
-    height: 80px;
-    object-fit: contain;
-    margin-bottom: 15px;
-    filter: drop-shadow(0 6px 12px rgba(107, 142, 78, 0.25));
+  .welcome-img {
+    width: 100%;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    aspect-ratio: 3/4;
   }
 
-  .welcome h1 {
-    font-size: clamp(1.5rem, 4vw, 2.2rem);
+  .welcome-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .welcome-text {
+    text-align: center;
+    padding: 10px;
+  }
+
+  .welcome-text h1 {
+    font-size: clamp(1.2rem, 2.8vw, 1.9rem);
     color: var(--accent-dark);
-    margin-bottom: 10px;
+    margin-bottom: 8px;
     letter-spacing: 1.2px;
     line-height: 1.2;
   }
 
-  .welcome h2 {
-    font-size: clamp(0.95rem, 2vw, 1.2rem);
-    font-weight: 400;
+  .welcome-text h2 {
+    font-size: clamp(0.82rem, 1.5vw, 1.05rem);
+    font-weight: 500;
     color: var(--dark);
-    margin-bottom: 12px;
+    margin-bottom: 10px;
     font-style: italic;
+    font-family: 'Poppins', sans-serif;
   }
 
-  .welcome p {
-    font-size: 0.85rem;
+  .welcome-text p {
+    font-size: 0.76rem;
     color: var(--muted);
-    max-width: 560px;
-    margin: 0 auto;
-    line-height: 1.7;
+    line-height: 1.6;
   }
 
-  /* VIDEO SECTIONS - COMPACT */
+  /* VIDEO SECTIONS */
   .video-section {
-    padding: 35px 20px;
+    padding: 28px 20px;
     background: var(--beige);
   }
 
-  .video-section.alt {
-    background: var(--cream);
-  }
-
-  .video-section.trio {
-    background: var(--mint);
-  }
+  .video-section.alt { background: var(--cream); }
+  .video-section.trio { background: var(--mint); }
 
   .video-section-title {
     text-align: center;
-    font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+    font-size: clamp(1.1rem, 2.2vw, 1.4rem);
     color: var(--accent-dark);
-    margin-bottom: 5px;
+    margin-bottom: 4px;
   }
 
   .video-section-sub {
     text-align: center;
     color: var(--muted);
-    font-size: 0.8rem;
-    margin-bottom: 18px;
+    font-size: 0.76rem;
+    margin-bottom: 14px;
     max-width: 500px;
     margin-left: auto;
     margin-right: auto;
@@ -177,13 +165,8 @@
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 10px;
-    max-width: 1200px;
+    max-width: 1000px;
     margin: 0 auto;
-  }
-
-  .video-grid.three {
-    grid-template-columns: repeat(3, 1fr);
-    max-width: 900px;
   }
 
   .video-item {
@@ -201,100 +184,143 @@
     display: block;
   }
 
-  /* SECTION BASE - NARROW & COMPACT */
-  .section {
-    padding: 40px 20px;
-    max-width: 1100px;
+  /* REGION SECTIONS */
+  .region {
+    padding: 35px 20px;
+    max-width: 1000px;
     margin: 0 auto;
   }
 
-  .section-header {
-    margin-bottom: 20px;
+  .region-bg { background: var(--mint); }
+  .region-bg.alt { background: var(--beige); }
+  .region-bg.cream { background: var(--cream); }
+
+  .region-header {
+    margin-bottom: 18px;
+    text-align: center;
   }
 
-  .section-title {
+  .region-title {
     font-size: clamp(1.3rem, 3vw, 1.8rem);
     color: var(--accent-dark);
     margin-bottom: 6px;
-    position: relative;
     display: inline-block;
+    position: relative;
   }
 
-  .section-title::after {
+  .region-title::after {
     content: '';
     position: absolute;
-    bottom: -5px; left: 0;
+    bottom: -5px; left: 50%;
+    transform: translateX(-50%);
     width: 40px; height: 2px;
     background: var(--accent);
     border-radius: 2px;
   }
 
-  .section-subtitle {
-    font-size: 0.82rem;
+  .region-subtitle {
+    font-size: 0.8rem;
     color: var(--muted);
     margin-top: 10px;
     max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .region-intro {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 6px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    font-style: italic;
   }
 
   .subsection-title {
     font-size: 1rem;
     color: var(--accent-dark);
-    margin: 20px 0 10px;
+    margin: 18px 0 10px;
     font-weight: 600;
+    text-align: center;
   }
 
   .subsection-intro {
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     color: var(--muted);
-    margin-bottom: 14px;
+    margin-bottom: 12px;
     max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
   }
 
-  /* LANDMARKS GRID - COMPACT */
-  .landmarks-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 10px;
-    margin-bottom: 20px;
+  /* POINT LIST STYLE */
+  .point-list {
+    list-style: none;
+    margin-bottom: 18px;
   }
 
-  .landmark-card {
-    background: white;
-    padding: 12px 14px;
-    border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-    transition: transform 0.3s, box-shadow 0.3s;
-    border-left: 3px solid var(--accent);
+  .point-list li {
+    padding: 8px 0 8px 22px;
+    position: relative;
+    font-size: 0.82rem;
+    color: var(--dark);
+    line-height: 1.55;
+    border-bottom: 1px solid rgba(107, 142, 78, 0.1);
   }
 
-  .landmark-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 15px rgba(107, 142, 78, 0.12);
+  .point-list li:last-child { border-bottom: none; }
+
+  .point-list li::before {
+    content: '•';
+    position: absolute;
+    left: 6px;
+    top: 8px;
+    color: var(--accent);
+    font-size: 1.1rem;
+    font-weight: bold;
   }
 
-  .landmark-card h4 {
-    font-size: 0.85rem;
+  .point-list li strong {
     color: var(--accent-dark);
-    margin-bottom: 4px;
     font-weight: 600;
   }
 
-  .landmark-card p {
-    font-size: 0.75rem;
-    color: var(--muted);
-    line-height: 1.45;
+  /* MIXED LAYOUT - text with photos on sides */
+  .mixed-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr 1fr;
+    gap: 14px;
+    align-items: start;
+    margin-bottom: 18px;
   }
 
-  /* PHOTO GRID - COMPACT & INTERESTING */
+  .mixed-layout .side-photos {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .mixed-layout .side-photos .photo-item {
+    aspect-ratio: 1/1;
+    height: auto;
+  }
+
+  .mixed-layout .center-content {
+    padding: 0 5px;
+  }
+
+  /* PHOTO GRID - INTERESTING ARRANGEMENT */
   .photo-grid {
     display: grid;
-    gap: 8px;
+    gap: 10px;
     margin: 18px 0;
   }
 
   .grid-compact {
     grid-template-columns: repeat(4, 1fr);
-    grid-auto-rows: 130px;
+    grid-auto-rows: 120px;
   }
 
   .grid-compact .photo-item:nth-child(1) {
@@ -308,7 +334,7 @@
 
   .grid-wide {
     grid-template-columns: repeat(3, 1fr);
-    grid-auto-rows: 130px;
+    grid-auto-rows: 120px;
   }
 
   .grid-wide .photo-item:nth-child(1) {
@@ -322,7 +348,7 @@
 
   .grid-mosaic {
     grid-template-columns: repeat(4, 1fr);
-    grid-auto-rows: 120px;
+    grid-auto-rows: 110px;
   }
 
   .grid-mosaic .photo-item:nth-child(1) {
@@ -360,37 +386,19 @@
     padding: 10px 12px;
     background: linear-gradient(transparent, rgba(0,0,0,0.7));
     color: white;
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     font-weight: 500;
-  }
-
-  /* REGION SECTIONS */
-  .region-section {
-    background: var(--mint);
-  }
-
-  .region-section.alt {
-    background: var(--beige);
-  }
-
-  .region-section.cream {
-    background: var(--cream);
   }
 
   /* FACTS SECTION */
   .facts-section {
     background: var(--beige);
-    padding: 50px 20px;
+    padding: 45px 20px;
   }
 
-  .facts-section .section-title {
+  .facts-section .region-title {
     display: block;
     text-align: center;
-  }
-
-  .facts-section .section-title::after {
-    left: 50%;
-    transform: translateX(-50%);
   }
 
   .facts-intro {
@@ -532,16 +540,40 @@
     }
     .nav-links a { font-size: 0.65rem; }
 
-    .video-grid,
-    .video-grid.three {
+    .welcome-inner {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .welcome-img {
+      max-width: 180px;
+      margin: 0 auto;
+      aspect-ratio: 1/1;
+    }
+
+    .video-grid {
       grid-template-columns: repeat(2, 1fr);
+    }
+
+    .mixed-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .mixed-layout .side-photos {
+      flex-direction: row;
+      justify-content: center;
+    }
+
+    .mixed-layout .side-photos .photo-item {
+      aspect-ratio: 1/1;
+      max-width: 150px;
     }
 
     .grid-compact,
     .grid-wide,
     .grid-mosaic {
       grid-template-columns: repeat(2, 1fr);
-      grid-auto-rows: 130px;
+      grid-auto-rows: 120px;
     }
 
     .grid-compact .photo-item:nth-child(1),
@@ -579,17 +611,14 @@
       min-height: 300px;
     }
 
-    .section { padding: 30px 15px; }
+    .region { padding: 30px 15px; }
     .video-section { padding: 25px 15px; }
   }
 
   @media (max-width: 500px) {
-    .welcome h1 { font-size: 1.4rem; }
-    .welcome h2 { font-size: 0.9rem; }
-    .welcome-icon { width: 65px; height: 65px; }
-    .landmarks-grid { grid-template-columns: 1fr; }
-    .video-grid,
-    .video-grid.three { grid-template-columns: 1fr; }
+    .welcome-text h1 { font-size: 1.3rem; }
+    .welcome-text h2 { font-size: 0.85rem; }
+    .video-grid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -615,13 +644,20 @@
   </ul>
 </nav>
 
-<!-- WELCOME / HOME - NARROW -->
+<!-- WELCOME -->
 <section class="welcome" id="home">
-  <div class="welcome-content">
-    <img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/Screenshot_2026-12-06_at_22.38.46.png?v=1796582362" alt="Armenia Icon" class="welcome-icon">
-    <h1>WELCOME TO ARMENIA</h1>
-    <h2>Discover Armenia — A Land of Beauty, History & Tradition</h2>
-    <p>Explore Armenia's breathtaking mountains, ancient monasteries, charming cities, delicious traditional food, and warm hospitality. From stunning natural landscapes to vibrant cafés and hidden gems, Armenia has something special waiting to be discovered.</p>
+  <div class="welcome-inner">
+    <div class="welcome-img">
+      <img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/left.png?v=1796629642" alt="Armenia Left">
+    </div>
+    <div class="welcome-text">
+      <h1>WELCOME TO ARMENIA</h1>
+      <h2>A Land of Beauty, History & Tradition</h2>
+      <p>Explore Armenia's breathtaking mountains, ancient monasteries, charming cities, delicious traditional food, and warm hospitality. From stunning natural landscapes to vibrant cafés and hidden gems, Armenia has something special waiting to be discovered.</p>
+    </div>
+    <div class="welcome-img">
+      <img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/right.png?v=1796629642" alt="Armenia Right">
+    </div>
   </div>
 </section>
 
@@ -633,389 +669,573 @@
     <div class="video-item"><video src="https://cdn.shopify.com/videos/c/o/v/fc5525ab85294e66ae852c8de0ba9886.mp4" autoplay muted loop playsinline></video></div>
     <div class="video-item"><video src="https://cdn.shopify.com/videos/c/o/v/aa44bc5360374707b16ace41faeb39d2.mp4" autoplay muted loop playsinline></video></div>
     <div class="video-item"><video src="https://cdn.shopify.com/videos/c/o/v/19a0ce36d79345d39efa509c3818f611.mp4" autoplay muted loop playsinline></video></div>
-    <div class="video-item"><video src="https://cdn.shopify.com/videos/c/o/v/bf7eafd78ca442a9a9d4604e6af419d5.mp4" autoplay muted loop playsinline></video></div>
+    <div class="video-item"><video src="https://cdn.shopify.com/videos/c/o/v/237ad7dc0d2847588e8af23df46897a9.mov" autoplay muted loop playsinline></video></div>
   </div>
 </section>
 
 <!-- YEREVAN -->
-<section class="section region-section" id="yerevan">
-  <div class="section-header">
-    <h2 class="section-title">Yerevan</h2>
-    <p class="section-subtitle">The pink city — Armenia's vibrant capital where ancient history meets modern life.</p>
-  </div>
+<div class="region-bg" id="yerevan">
+  <div class="region">
+    <div class="region-header">
+      <h2 class="region-title">Yerevan</h2>
+      <p class="region-subtitle">The pink city — Armenia's vibrant capital where ancient history meets modern life.</p>
+    </div>
 
-  <h3 class="subsection-title">Yerevan's Must-See Landmarks 🇦🇲</h3>
-  <div class="landmarks-grid">
-    <div class="landmark-card"><h4>Republic Square</h4><p>The heart of Yerevan, famous for its beautiful architecture and dancing fountains.</p></div>
-    <div class="landmark-card"><h4>Cascade Complex</h4><p>A stunning staircase with fountains, sculptures, and panoramic city views.</p></div>
-    <div class="landmark-card"><h4>Matenadaran</h4><p>A museum and research centre housing a remarkable collection of ancient manuscripts.</p></div>
-    <div class="landmark-card"><h4>Tsitsernakaberd</h4><p>A memorial dedicated to the victims of the Armenian Genocide.</p></div>
-    <div class="landmark-card"><h4>Mother Armenia Monument</h4><p>A symbol of strength and protection, overlooking the city.</p></div>
-    <div class="landmark-card"><h4>Saint Anna Church</h4><p>A beautiful modern church in the centre of Yerevan.</p></div>
-    <div class="landmark-card"><h4>Vernissage</h4><p>A popular open-air market selling Armenian souvenirs, crafts, jewellery, and artwork.</p></div>
-    <div class="landmark-card"><h4>Armenian National Opera and Ballet Theatre</h4><p>A beautiful cultural landmark hosting opera, ballet, and musical performances.</p></div>
-  </div>
+    <h3 class="subsection-title">Yerevan's Must-See Landmarks 🇦🇲</h3>
 
-  <h3 class="subsection-title">Must-Visit Museums in Yerevan</h3>
-  <p class="subsection-intro">Yerevan is home to fascinating museums where history, art, music, and culture come together. Each museum offers a special opportunity to discover Armenia's heritage and creativity.</p>
-  <div class="landmarks-grid">
-    <div class="landmark-card"><h4>History Museum of Armenia</h4><p>Discover Armenia's rich history through ancient artefacts and archaeological collections.</p></div>
-    <div class="landmark-card"><h4>National Gallery of Armenia</h4><p>Explore Armenian and international paintings, sculptures, and artworks.</p></div>
-    <div class="landmark-card"><h4>Matenadaran</h4><p>Admire ancient Armenian manuscripts and beautifully preserved historical books.</p></div>
-    <div class="landmark-card"><h4>Sergei Parajanov Museum</h4><p>Discover the creative world and unique artworks of the famous Armenian filmmaker.</p></div>
-    <div class="landmark-card"><h4>Erebuni Historical & Archaeological Museum</h4><p>Learn about the ancient fortress city of Erebuni and the origins of Yerevan.</p></div>
-    <div class="landmark-card"><h4>Cafesjian Center for the Arts</h4><p>Enjoy contemporary art, sculptures, and creative exhibitions.</p></div>
-    <div class="landmark-card"><h4>Aram Khachaturian House-Museum</h4><p>Explore the life and musical legacy of Armenia's celebrated composer.</p></div>
-    <div class="landmark-card"><h4>Komitas Museum-Institute</h4><p>Discover the life and musical heritage of Komitas, a major figure in Armenian music.</p></div>
-  </div>
+    <div class="mixed-layout">
+      <div class="side-photos">
+        <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/ARMENIAN_MOTHER.jpg?v=1796566725" alt="Mother Armenia"></div>
+        <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/CASCADE.jpg?v=1796566718" alt="Cascade"></div>
+      </div>
+      <div class="center-content">
+        <ul class="point-list">
+          <li><strong>Republic Square:</strong> The heart of Yerevan, famous for its beautiful architecture and dancing fountains.</li>
+          <li><strong>Cascade Complex:</strong> A stunning staircase with fountains, sculptures, and panoramic city views.</li>
+          <li><strong>Matenadaran:</strong> A museum and research centre housing a remarkable collection of ancient manuscripts.</li>
+          <li><strong>Tsitsernakaberd:</strong> A memorial dedicated to the victims of the Armenian Genocide.</li>
+          <li><strong>Mother Armenia Monument:</strong> A symbol of strength and protection, overlooking the city.</li>
+          <li><strong>Saint Anna Church:</strong> A beautiful modern church in the centre of Yerevan.</li>
+          <li><strong>Vernissage:</strong> A popular open-air market selling Armenian souvenirs, crafts, jewellery, and artwork.</li>
+          <li><strong>Armenian National Opera and Ballet Theatre:</strong> A beautiful cultural landmark hosting opera, ballet, and musical performances.</li>
+        </ul>
+      </div>
+      <div class="side-photos">
+        <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/MATENADARAN.jpg?v=1796566698" alt="Matenadaran"></div>
+        <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/TSITERNAKABERD.jpg?v=1796566698" alt="Tsitsernakaberd"></div>
+      </div>
+    </div>
 
-  <div class="photo-grid grid-compact">
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/ARMENIAN_MOTHER.jpg?v=1796566725" alt="Mother Armenia"><div class="photo-caption">Mother Armenia Monument</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/CASCADE.jpg?v=1796566718" alt="Cascade"><div class="photo-caption">Cascade Complex</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/CASCADE1.jpg?v=1796566698" alt="Cascade View"><div class="photo-caption">Cascade Views</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/MATENADARAN.jpg?v=1796566698" alt="Matenadaran"><div class="photo-caption">Matenadaran</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/VERNISAGE.jpg?v=1796566698" alt="Vernissage"><div class="photo-caption">Vernissage Market</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/ST_ANNA.jpg?v=1796566698" alt="St. Anna"><div class="photo-caption">Saint Anna Church</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/TSITERNAKABERD.jpg?v=1796566698" alt="Tsitsernakaberd"><div class="photo-caption">Tsitsernakaberd Memorial</div></div>
+    <h3 class="subsection-title">Must-Visit Museums in Yerevan</h3>
+    <p class="subsection-intro">Yerevan is home to fascinating museums where history, art, music, and culture come together. Each museum offers a special opportunity to discover Armenia's heritage and creativity.</p>
+
+    <div class="mixed-layout">
+      <div class="side-photos">
+        <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/VERNISAGE.jpg?v=1796566698" alt="Vernissage"></div>
+        <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/saryan.jpg?v=1796629642" alt="Saryan"></div>
+      </div>
+      <div class="center-content">
+        <ul class="point-list">
+          <li><strong>History Museum of Armenia:</strong> Discover Armenia's rich history through ancient artefacts and archaeological collections.</li>
+          <li><strong>National Gallery of Armenia:</strong> Explore Armenian and international paintings, sculptures, and artworks.</li>
+          <li><strong>Matenadaran:</strong> Admire ancient Armenian manuscripts and beautifully preserved historical books.</li>
+          <li><strong>Sergei Parajanov Museum:</strong> Discover the creative world and unique artworks of the famous Armenian filmmaker.</li>
+          <li><strong>Erebuni Historical & Archaeological Museum:</strong> Learn about the ancient fortress city of Erebuni and the origins of Yerevan.</li>
+          <li><strong>Cafesjian Center for the Arts:</strong> Enjoy contemporary art, sculptures, and creative exhibitions.</li>
+          <li><strong>Aram Khachaturian House-Museum:</strong> Explore the life and musical legacy of Armenia's celebrated composer.</li>
+          <li><strong>Komitas Museum-Institute:</strong> Discover the life and musical heritage of Komitas, a major figure in Armenian music.</li>
+        </ul>
+      </div>
+      <div class="side-photos">
+        <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/ST_ANNA.jpg?v=1796566698" alt="St. Anna"></div>
+        <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/CASCADE1.jpg?v=1796566698" alt="Cascade View"></div>
+      </div>
+    </div>
   </div>
-</section>
+</div>
 
 <!-- ARAGATSOTN -->
-<section class="section region-section alt" id="aragatsotn">
-  <div class="section-header">
-    <h2 class="section-title">Aragatsotn</h2>
-    <p class="section-subtitle">The region of Mount Aragats — Armenia's highest peak and ancient fortresses.</p>
-  </div>
+<div class="region-bg alt" id="aragatsotn">
+  <div class="region">
+    <div class="region-header">
+      <h2 class="region-title">Aragatsotn</h2>
+      <p class="region-subtitle">The region of Mount Aragats — Armenia's highest peak and ancient fortresses.</p>
+    </div>
 
-  <h3 class="subsection-title">Discover the Beauty of Aragatsotn 🇦🇲</h3>
-  <div class="landmarks-grid">
-    <div class="landmark-card"><h4>Amberd Fortress</h4><p>A medieval fortress located high on the slopes of Mount Aragats, surrounded by beautiful mountain scenery.</p></div>
-    <div class="landmark-card"><h4>Saghmosavank Monastery</h4><p>A historic monastery overlooking the impressive Kasagh Gorge.</p></div>
-    <div class="landmark-card"><h4>Hovhannavank Monastery</h4><p>A beautiful medieval monastery known for its architecture and scenic location.</p></div>
-    <div class="landmark-card"><h4>Armenian Alphabet Monument</h4><p>A collection of large stone letters celebrating Armenia's unique alphabet.</p></div>
-    <div class="landmark-card"><h4>Kari Lake</h4><p>A beautiful high-altitude lake on Mount Aragats, surrounded by breathtaking mountain views.</p></div>
-    <div class="landmark-card"><h4>Mount Aragats</h4><p>Armenia's highest mountain, perfect for hiking, climbing, and enjoying nature.</p></div>
-    <div class="landmark-card"><h4>Byurakan Astrophysical Observatory</h4><p>A famous astronomical centre where visitors can discover the wonders of space.</p></div>
-    <div class="landmark-card"><h4>Tegher Monastery</h4><p>A peaceful medieval monastery offering beautiful views of the surrounding mountains.</p></div>
-    <div class="landmark-card"><h4>Oshakan and the Tomb of Mesrop Mashtots</h4><p>Visit the resting place of the creator of the Armenian alphabet.</p></div>
-    <div class="landmark-card"><h4>Kasagh Gorge</h4><p>A spectacular natural canyon with dramatic cliffs and panoramic views.</p></div>
-  </div>
+    <h3 class="subsection-title">Discover the Beauty of Aragatsotn 🇦🇲</h3>
 
-  <div class="photo-grid grid-wide">
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/aragats.jpg?v=1796567288" alt="Mount Aragats"><div class="photo-caption">Mount Aragats</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/oshakan.jpg?v=1796567288" alt="Oshakan"><div class="photo-caption">Oshakan</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/byurakan.webp?v=1796567288" alt="Byurakan"><div class="photo-caption">Byurakan Observatory</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/alphabet_monumet.jpg?v=1796567288" alt="Alphabet Monument"><div class="photo-caption">Armenian Alphabet Monument</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/saghmosavank.webp?v=1796567288" alt="Saghmosavank"><div class="photo-caption">Saghmosavank Monastery</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/amberd.jpg?v=1796567288" alt="Amberd"><div class="photo-caption">Amberd Fortress</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/Tegher.jpg?v=1796567288" alt="Tegher"><div class="photo-caption">Tegher Monastery</div></div>
-  </div>
-</section>
+    <div class="mixed-layout">
+      <div class="side-photos">
+        <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/aragats.jpg?v=1796567288" alt="Mount Aragats"></div>
+        <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/amberd.jpg?v=1796567288" alt="Amberd"></div>
+      </div>
+      <div class="center-content">
+        <ul class="point-list">
+          <li><strong>Amberd Fortress:</strong> A medieval fortress located high on the slopes of Mount Aragats, surrounded by beautiful mountain scenery.</li>
+          <li><strong>Saghmosavank Monastery:</strong> A historic monastery overlooking the impressive Kasagh Gorge.</li>
+          <li><strong>Hovhannavank Monastery:</strong> A beautiful medieval monastery known for its architecture and scenic location.</li>
+          <li><strong>Armenian Alphabet Monument:</strong> A collection of large stone letters celebrating Armenia's unique alphabet.</li>
+          <li><strong>Kari Lake:</strong> A beautiful high-altitude lake on Mount Aragats, surrounded by breathtaking mountain views.</li>
+          <li><strong>Mount Aragats:</strong> Armenia's highest mountain, perfect for hiking, climbing, and enjoying nature.</li>
+          <li><strong>Byurakan Astrophysical Observatory:</strong> A famous astronomical centre where visitors can discover the wonders of space.</li>
+          <li><strong>Tegher Monastery:</strong> A peaceful medieval monastery offering beautiful views of the surrounding mountains.</li>
+          <li><strong>Oshakan and the Tomb of Mesrop Mashtots:</strong> Visit the resting place of the creator of the Armenian alphabet.</li>
+          <li><strong>Kasagh Gorge:</strong> A spectacular natural canyon with dramatic cliffs and panoramic views.</li>
+        </ul>
+      </div>
+      <div class="side-photos">
+        <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/saghmosavank.webp?v=1796567288" alt="Saghmosavank"></div>
+        <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/alphabet_monumet.jpg?v=1796567288" alt="Alphabet Monument"></div>
+      </div>
+    </div>
 
-<!-- ARARAT -->
-<section class="section region-section" id="ararat">
-  <div class="section-header">
-    <h2 class="section-title">Ararat</h2>
-    <p class="section-subtitle">The land of Mount Ararat — where biblical history meets stunning landscapes.</p>
+    <div class="photo-grid grid-compact">
+      <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/oshakan.jpg?v=1796567288" alt="Oshakan"><div class="photo-caption">Oshakan</div></div>
+      <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/byurakan.webp?v=1796567288" alt="Byurakan"><div class="photo-caption">Byurakan Observatory</div></div>
+      <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/Tegher.jpg?v=1796567288" alt="Tegher"><div class="photo-caption">Tegher Monastery</div></div>
+      <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/aragats.jpg?v=1796567288" alt="Mount Aragats"><div class="photo-caption">Mount Aragats</div></div>
+      <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/amberd.jpg?v=1796567288" alt="Amberd"><div class="photo-caption">Amberd Fortress</div></div>
+      <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/saghmosavank.webp?v=1796567288" alt="Saghmosavank"><div class="photo-caption">Saghmosavank Monastery</div></div>
+    </div>
   </div>
-
-  <h3 class="subsection-title">Discover the Landmarks of Ararat 🇦🇲</h3>
-  <div class="landmarks-grid">
-    <div class="landmark-card"><h4>Khor Virap Monastery</h4><p>A historic monastery with a famous view of Mount Ararat.</p></div>
-    <div class="landmark-card"><h4>Azat Reservoir</h4><p>A scenic reservoir surrounded by mountains, ideal for enjoying peaceful views.</p></div>
-    <div class="landmark-card"><h4>Artashat Archaeological Area</h4><p>Explore the remains of an ancient city founded in the 2nd century BCE.</p></div>
-    <div class="landmark-card"><h4>Aghjots Vank</h4><p>A medieval monastery in the Khosrov Forest area, surrounded by rugged natural scenery.</p></div>
-  </div>
-
-  <div class="photo-grid grid-compact">
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/KHOR_VIRAP.jpg?v=1796575149" alt="Khor Virap"><div class="photo-caption">Khor Virap Monastery</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/artashat.jpg?v=1796575155" alt="Artashat"><div class="photo-caption">Artashat</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/azat.jpg?v=1796575155" alt="Azat"><div class="photo-caption">Azat Reservoir</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/aghjots.jpg?v=1796575155" alt="Aghjots Vank"><div class="photo-caption">Aghjots Vank</div></div>
-  </div>
-</section>
+</div>
 
 <!-- VIDEO SECTION 2 -->
 <section class="video-section alt">
   <h2 class="video-section-title">Moments of Armenia</h2>
   <p class="video-section-sub">More glimpses into the soul of this ancient land.</p>
   <div class="video-grid">
-    <div class="video-item"><video src="https://cdn.shopify.com/videos/c/o/v/a6b4fcce76c846f79a191ac0602f6519.mp4" autoplay muted loop playsinline></video></div>
+    <div class="video-item"><video src="https://cdn.shopify.com/videos/c/o/v/bcefe80be21b4104af007ba1223db317.mov" autoplay muted loop playsinline></video></div>
+    <div class="video-item"><video src="https://cdn.shopify.com/videos/c/o/v/931771ef3b9349299deee33236d87e93.mov" autoplay muted loop playsinline></video></div>
     <div class="video-item"><video src="https://cdn.shopify.com/videos/c/o/v/883ae2b1c88547fe9f2ee3273ae526ac.mp4" autoplay muted loop playsinline></video></div>
-    <div class="video-item"><video src="https://cdn.shopify.com/videos/c/o/v/e64b37b6b078476b93eac90e2d73af89.mp4" autoplay muted loop playsinline></video></div>
-    <div class="video-item"><video src="https://cdn.shopify.com/videos/c/o/v/5f07f5e065e84f56a52278b0c93fb135.mp4" autoplay muted loop playsinline></video></div>
+    <div class="video-item"><video src="https://cdn.shopify.com/videos/c/o/v/48c96313bf764823a56bf94fcd463143.mov" autoplay muted loop playsinline></video></div>
   </div>
 </section>
 
+<!-- ARARAT -->
+<div class="region-bg" id="ararat">
+  <div class="region">
+    <div class="region-header">
+      <h2 class="region-title">Ararat</h2>
+      <p class="region-subtitle">The land of Mount Ararat — where biblical history meets stunning landscapes.</p>
+    </div>
+
+    <h3 class="subsection-title">Discover the Landmarks of Ararat 🇦🇲</h3>
+
+    <div class="mixed-layout">
+      <div class="side-photos">
+        <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/KHOR_VIRAP.jpg?v=1796575149" alt="Khor Virap"></div>
+        <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/azat.jpg?v=1796575155" alt="Azat"></div>
+      </div>
+      <div class="center-content">
+        <ul class="point-list">
+          <li><strong>Khor Virap Monastery:</strong> A historic monastery with a famous view of Mount Ararat.</li>
+          <li><strong>Azat Reservoir:</strong> A scenic reservoir surrounded by mountains, ideal for enjoying peaceful views.</li>
+          <li><strong>Artashat Archaeological Area:</strong> Explore the remains of an ancient city founded in the 2nd century BCE.</li>
+          <li><strong>Aghjots Vank:</strong> A medieval monastery in the Khosrov Forest area, surrounded by rugged natural scenery.</li>
+        </ul>
+      </div>
+      <div class="side-photos">
+        <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/artashat.jpg?v=1796575155" alt="Artashat"></div>
+        <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/aghjots.jpg?v=1796575155" alt="Aghjots Vank"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ARMAVIR -->
-<section class="section region-section alt" id="armavir">
-  <div class="section-header">
-    <h2 class="section-title">Armavir</h2>
-    <p class="section-subtitle">The spiritual heart of Armenia — home to the mother cathedral and ancient churches.</p>
-  </div>
+<div class="region-bg alt" id="armavir">
+  <div class="region">
+    <div class="region-header">
+      <h2 class="region-title">Armavir</h2>
+      <p class="region-subtitle">The spiritual heart of Armenia — home to the mother cathedral and ancient churches.</p>
+    </div>
 
-  <h3 class="subsection-title">Discover the Landmarks of Armavir 🇦🇲</h3>
-  <div class="landmarks-grid">
-    <div class="landmark-card"><h4>Mother See of Holy Etchmiadzin</h4><p>The spiritual centre of the Armenian Apostolic Church and one of Armenia's most important religious sites.</p></div>
-    <div class="landmark-card"><h4>Saint Hripsime Church</h4><p>A 7th-century church admired for its distinctive Armenian architecture.</p></div>
-    <div class="landmark-card"><h4>Saint Gayane Church</h4><p>A historic church known for its elegant design and religious significance.</p></div>
-    <div class="landmark-card"><h4>Shoghakat Church</h4><p>A beautiful church associated with the story of Saint Hripsime and her companions.</p></div>
-    <div class="landmark-card"><h4>Zvartnots Cathedral Ruins</h4><p>The remains of a remarkable 7th-century cathedral, recognized as a UNESCO World Heritage Site.</p></div>
-    <div class="landmark-card"><h4>Sardarapat Memorial and Museum</h4><p>A memorial commemorating the Battle of Sardarapat and a museum dedicated to Armenian history.</p></div>
-  </div>
+    <h3 class="subsection-title">Discover the Landmarks of Armavir 🇦🇲</h3>
 
-  <div class="photo-grid grid-wide">
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/ejviatsin.jpg?v=1796575566" alt="Etchmiadzin"><div class="photo-caption">Holy Etchmiadzin</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/gayane.jpg?v=1796575564" alt="Gayane"><div class="photo-caption">Saint Gayane Church</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/Hripsime.jpg?v=1796575564" alt="Hripsime"><div class="photo-caption">Saint Hripsime Church</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/shoghakat.jpg?v=1796575564" alt="Shoghakat"><div class="photo-caption">Shoghakat Church</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/zvatnots.jpg?v=1796575564" alt="Zvartnots"><div class="photo-caption">Zvartnots Cathedral</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/sardarapat.jpg?v=1796575564" alt="Sardarapat"><div class="photo-caption">Sardarapat Memorial</div></div>
+    <div class="mixed-layout">
+      <div class="side-photos">
+        <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/ejviatsin.jpg?v=1796575566" alt="Etchmiadzin"></div>
+        <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/Hripsime.jpg?v=1796575564" alt="Hripsime"></div>
+      </div>
+      <div class="center-content">
+        <ul class="point-list">
+          <li><strong>Mother See of Holy Etchmiadzin:</strong> The spiritual centre of the Armenian Apostolic Church and one of Armenia's most important religious sites.</li>
+          <li><strong>Saint Hripsime Church:</strong> A 7th-century church admired for its distinctive Armenian architecture.</li>
+          <li><strong>Saint Gayane Church:</strong> A historic church known for its elegant design and religious significance.</li>
+          <li><strong>Shoghakat Church:</strong> A beautiful church associated with the story of Saint Hripsime and her companions.</li>
+          <li><strong>Zvartnots Cathedral Ruins:</strong> The remains of a remarkable 7th-century cathedral, recognized as a UNESCO World Heritage Site.</li>
+          <li><strong>Sardarapat Memorial and Museum:</strong> A memorial commemorating the Battle of Sardarapat and a museum dedicated to Armenian history.</li>
+        </ul>
+      </div>
+      <div class="side-photos">
+        <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/gayane.jpg?v=1796575564" alt="Gayane"></div>
+        <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/shoghakat.jpg?v=1796575564" alt="Shoghakat"></div>
+      </div>
+    </div>
+
+    <div class="photo-grid grid-wide">
+      <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/zvatnots.jpg?v=1796575564" alt="Zvartnots"><div class="photo-caption">Zvartnots Cathedral</div></div>
+      <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/sardarapat.jpg?v=1796575564" alt="Sardarapat"><div class="photo-caption">Sardarapat Memorial</div></div>
+      <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/ejviatsin.jpg?v=1796575566" alt="Etchmiadzin"><div class="photo-caption">Holy Etchmiadzin</div></div>
+      <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/Hripsime.jpg?v=1796575564" alt="Hripsime"><div class="photo-caption">Saint Hripsime Church</div></div>
+      <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/gayane.jpg?v=1796575564" alt="Gayane"><div class="photo-caption">Saint Gayane Church</div></div>
+      <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/shoghakat.jpg?v=1796575564" alt="Shoghakat"><div class="photo-caption">Shoghakat Church</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- VIDEO SECTION 3 -->
+<section class="video-section">
+  <h2 class="video-section-title">Armenian Heritage</h2>
+  <p class="video-section-sub">Witness the timeless beauty of Armenian traditions.</p>
+  <div class="video-grid">
+    <div class="video-item"><video src="https://cdn.shopify.com/videos/c/o/v/a6b4fcce76c846f79a191ac0602f6519.mp4" autoplay muted loop playsinline></video></div>
+    <div class="video-item"><video src="https://cdn.shopify.com/videos/c/o/v/e64b37b6b078476b93eac90e2d73af89.mp4" autoplay muted loop playsinline></video></div>
+    <div class="video-item"><video src="https://cdn.shopify.com/videos/c/o/v/5f07f5e065e84f56a52278b0c93fb135.mp4" autoplay muted loop playsinline></video></div>
+    <div class="video-item"><video src="https://cdn.shopify.com/videos/c/o/v/a6b4fcce76c846f79a191ac0602f6519.mp4" autoplay muted loop playsinline></video></div>
   </div>
 </section>
 
 <!-- GEGHARKUNIK -->
-<section class="section region-section cream" id="gegharkunik">
-  <div class="section-header">
-    <h2 class="section-title">Gegharkunik</h2>
-    <p class="section-subtitle">The region of Lake Sevan — Armenia's blue pearl surrounded by mountains.</p>
-  </div>
+<div class="region-bg cream" id="gegharkunik">
+  <div class="region">
+    <div class="region-header">
+      <h2 class="region-title">Gegharkunik</h2>
+      <p class="region-subtitle">The region of Lake Sevan — Armenia's blue pearl surrounded by mountains.</p>
+    </div>
 
-  <h3 class="subsection-title">Discover the Landmarks of Gegharkunik 🇦🇲</h3>
-  <div class="landmarks-grid">
-    <div class="landmark-card"><h4>Lake Sevan</h4><p>One of Armenia's largest natural treasures, known for its blue waters and scenic mountain views.</p></div>
-    <div class="landmark-card"><h4>Sevanavank Monastery</h4><p>A historic monastery on a peninsula overlooking Lake Sevan.</p></div>
-    <div class="landmark-card"><h4>Hayravank Monastery</h4><p>A peaceful medieval monastery with beautiful views of the lake.</p></div>
-    <div class="landmark-card"><h4>Noratus Cemetery and Khachkars</h4><p>A remarkable cemetery featuring an extensive collection of carved Armenian cross-stones.</p></div>
-    <div class="landmark-card"><h4>Vanevan Monastery</h4><p>An ancient monastery set in a quiet, scenic landscape.</p></div>
-    <div class="landmark-card"><h4>Mount Azhdahak</h4><p>A volcanic mountain known for its crater lake and hiking routes.</p></div>
-    <div class="landmark-card"><h4>Gavar and its Historic Sites</h4><p>Explore the town's cultural heritage and nearby historic landmarks.</p></div>
-  </div>
+    <h3 class="subsection-title">Discover the Landmarks of Gegharkunik 🇦🇲</h3>
 
-  <div class="photo-grid grid-mosaic">
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/sevan.jpg?v=1796582944" alt="Lake Sevan"><div class="photo-caption">Lake Sevan</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/sevanavank.jpg?v=1796582944" alt="Sevanavank"><div class="photo-caption">Sevanavank Monastery</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/noratus.webp?v=1796582944" alt="Noratus"><div class="photo-caption">Noratus Cemetery</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/vanevank.jpg?v=1796582944" alt="Vanevan"><div class="photo-caption">Vanevan Monastery</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/hayravank.jpg?v=1796582944" alt="Hayravank"><div class="photo-caption">Hayravank Monastery</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/azhdahak.jpg?v=1796582945" alt="Azhdahak"><div class="photo-caption">Mount Azhdahak</div></div>
+    <div class="mixed-layout">
+      <div class="side-photos">
+        <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/sevan.jpg?v=1796582944" alt="Lake Sevan"></div>
+        <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/sevanavank.jpg?v=1796582944" alt="Sevanavank"></div>
+      </div>
+      <div class="center-content">
+        <ul class="point-list">
+          <li><strong>Lake Sevan:</strong> One of Armenia's largest natural treasures, known for its blue waters and scenic mountain views.</li>
+          <li><strong>Sevanavank Monastery:</strong> A historic monastery on a peninsula overlooking Lake Sevan.</li>
+          <li><strong>Hayravank Monastery:</strong> A peaceful medieval monastery with beautiful views of the lake.</li>
+          <li><strong>Noratus Cemetery and Khachkars:</strong> A remarkable cemetery featuring an extensive collection of carved Armenian cross-stones.</li>
+          <li><strong>Vanevan Monastery:</strong> An ancient monastery set in a quiet, scenic landscape.</li>
+          <li><strong>Mount Azhdahak:</strong> A volcanic mountain known for its crater lake and hiking routes.</li>
+          <li><strong>Gavar and its Historic Sites:</strong> Explore the town's cultural heritage and nearby historic landmarks.</li>
+        </ul>
+      </div>
+      <div class="side-photos">
+        <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/hayravank.jpg?v=1796582944" alt="Hayravank"></div>
+        <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/noratus.webp?v=1796582944" alt="Noratus"></div>
+      </div>
+    </div>
+
+    <div class="photo-grid grid-mosaic">
+      <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/vanevank.jpg?v=1796582944" alt="Vanevan"><div class="photo-caption">Vanevan Monastery</div></div>
+      <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/azhdahak.jpg?v=1796582945" alt="Azhdahak"><div class="photo-caption">Mount Azhdahak</div></div>
+      <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/sevan.jpg?v=1796582944" alt="Lake Sevan"><div class="photo-caption">Lake Sevan</div></div>
+      <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/sevanavank.jpg?v=1796582944" alt="Sevanavank"><div class="photo-caption">Sevanavank Monastery</div></div>
+      <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/noratus.webp?v=1796582944" alt="Noratus"><div class="photo-caption">Noratus Cemetery</div></div>
+      <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/hayravank.jpg?v=1796582944" alt="Hayravank"><div class="photo-caption">Hayravank Monastery</div></div>
+    </div>
   </div>
-</section>
+</div>
 
 <!-- KOTAYK -->
-<section class="section region-section alt" id="kotayk">
-  <div class="section-header">
-    <h2 class="section-title">Kotayk</h2>
-    <p class="section-subtitle">The land of ancient temples, rock-carved monasteries, and mountain resorts.</p>
-  </div>
+<div class="region-bg alt" id="kotayk">
+  <div class="region">
+    <div class="region-header">
+      <h2 class="region-title">Kotayk</h2>
+      <p class="region-subtitle">The land of ancient temples, rock-carved monasteries, and mountain resorts.</p>
+    </div>
 
-  <h3 class="subsection-title">Discover the Landmarks of Kotayk 🇦🇲</h3>
-  <div class="landmarks-grid">
-    <div class="landmark-card"><h4>Garni Temple</h4><p>An ancient Greco-Roman-style temple surrounded by beautiful mountain scenery.</p></div>
-    <div class="landmark-card"><h4>Geghard Monastery</h4><p>A UNESCO World Heritage Site, famous for its churches carved into rock.</p></div>
-    <div class="landmark-card"><h4>Symphony of Stones</h4><p>A spectacular natural formation of tall, hexagonal basalt columns.</p></div>
-    <div class="landmark-card"><h4>Azat River Gorge</h4><p>A beautiful canyon with dramatic cliffs and scenic landscapes.</p></div>
-    <div class="landmark-card"><h4>Kecharis Monastery</h4><p>A historic medieval monastery located in the resort town of Tsaghkadzor.</p></div>
-    <div class="landmark-card"><h4>Tsaghkadzor Ropeway</h4><p>Enjoy a scenic cable-car ride with breathtaking mountain views.</p></div>
-    <div class="landmark-card"><h4>Bjni Fortress</h4><p>A medieval fortress overlooking the village of Bjni.</p></div>
-    <div class="landmark-card"><h4>Mayravank Monastery</h4><p>A historic monastery surrounded by peaceful natural scenery.</p></div>
-    <div class="landmark-card"><h4>Aghveran</h4><p>A charming mountain destination known for its forests, fresh air, and relaxing atmosphere.</p></div>
-  </div>
+    <h3 class="subsection-title">Discover the Landmarks of Kotayk 🇦🇲</h3>
 
-  <div class="photo-grid grid-compact">
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/GARNI.jpg?v=1796583616" alt="Garni"><div class="photo-caption">Garni Temple</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/geghard.jpg?v=1796583597" alt="Geghard"><div class="photo-caption">Geghard Monastery</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/azat_347f3706-f56b-436a-83c8-9a86da3e90fc.jpg?v=1796583607" alt="Azat"><div class="photo-caption">Azat River Gorge</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/stones.jpg?v=1796583597" alt="Stones"><div class="photo-caption">Symphony of Stones</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/bjni.jpg?v=1796583597" alt="Bjni"><div class="photo-caption">Bjni Fortress</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/ropway.jpg?v=1796583597" alt="Ropeway"><div class="photo-caption">Tsaghkadzor Ropeway</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/aghveran.jpg?v=1796583597" alt="Aghveran"><div class="photo-caption">Aghveran</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/kecharis.jpg?v=1796583597" alt="Kecharis"><div class="photo-caption">Kecharis Monastery</div></div>
-  </div>
-</section>
+    <div class="mixed-layout">
+      <div class="side-photos">
+        <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/GARNI.jpg?v=1796583616" alt="Garni"></div>
+        <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/geghard.jpg?v=1796583597" alt="Geghard"></div>
+      </div>
+      <div class="center-content">
+        <ul class="point-list">
+          <li><strong>Garni Temple:</strong> An ancient Greco-Roman-style temple surrounded by beautiful mountain scenery.</li>
+          <li><strong>Geghard Monastery:</strong> A UNESCO World Heritage Site, famous for its churches carved into rock.</li>
+          <li><strong>Symphony of Stones:</strong> A spectacular natural formation of tall, hexagonal basalt columns.</li>
+          <li><strong>Azat River Gorge:</strong> A beautiful canyon with dramatic cliffs and scenic landscapes.</li>
+          <li><strong>Kecharis Monastery:</strong> A historic medieval monastery located in the resort town of Tsaghkadzor.</li>
+          <li><strong>Tsaghkadzor Ropeway:</strong> Enjoy a scenic cable-car ride with breathtaking mountain views.</li>
+          <li><strong>Bjni Fortress:</strong> A medieval fortress overlooking the village of Bjni.</li>
+          <li><strong>Mayravank Monastery:</strong> A historic monastery surrounded by peaceful natural scenery.</li>
+          <li><strong>Aghveran:</strong> A charming mountain destination known for its forests, fresh air, and relaxing atmosphere.</li>
+        </ul>
+      </div>
+      <div class="side-photos">
+        <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/stones.jpg?v=1796583597" alt="Stones"></div>
+        <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/ropway.jpg?v=1796583597" alt="Ropeway"></div>
+      </div>
+    </div>
 
-<!-- VIDEO SECTION 3 - 3 videos -->
-<section class="video-section trio">
+    <div class="photo-grid grid-compact">
+      <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/azat_347f3706-f56b-436a-83c8-9a86da3e90fc.jpg?v=1796583607" alt="Azat"><div class="photo-caption">Azat River Gorge</div></div>
+      <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/bjni.jpg?v=1796583597" alt="Bjni"><div class="photo-caption">Bjni Fortress</div></div>
+      <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/aghveran.jpg?v=1796583597" alt="Aghveran"><div class="photo-caption">Aghveran</div></div>
+      <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/kecharis.jpg?v=1796583597" alt="Kecharis"><div class="photo-caption">Kecharis Monastery</div></div>
+      <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/GARNI.jpg?v=1796583616" alt="Garni"><div class="photo-caption">Garni Temple</div></div>
+      <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/geghard.jpg?v=1796583597" alt="Geghard"><div class="photo-caption">Geghard Monastery</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- VIDEO SECTION 4 -->
+<section class="video-section alt">
   <h2 class="video-section-title">Armenian Landscapes</h2>
   <p class="video-section-sub">Discover the natural beauty of Armenia's diverse regions.</p>
-  <div class="video-grid three">
+  <div class="video-grid">
     <div class="video-item"><video src="https://cdn.shopify.com/videos/c/o/v/d431f9fa3f2445c3a5d4733de318adfc.mp4" autoplay muted loop playsinline></video></div>
     <div class="video-item"><video src="https://cdn.shopify.com/videos/c/o/v/e1f6f8d082254ec9b0bf5ac6fd9abc98.mp4" autoplay muted loop playsinline></video></div>
     <div class="video-item"><video src="https://cdn.shopify.com/videos/c/o/v/4f1f7c37535a49459c57ce53b7c0a2e9.mp4" autoplay muted loop playsinline></video></div>
+    <div class="video-item"><video src="https://cdn.shopify.com/videos/c/o/v/bdd6d30b99a840d1906baf1973adeec9.mov" autoplay muted loop playsinline></video></div>
   </div>
 </section>
 
 <!-- LORI -->
-<section class="section region-section" id="lori">
-  <div class="section-header">
-    <h2 class="section-title">Lori</h2>
-    <p class="section-subtitle">The northern gem — UNESCO monasteries, deep canyons, and poetic heritage.</p>
-  </div>
+<div class="region-bg" id="lori">
+  <div class="region">
+    <div class="region-header">
+      <h2 class="region-title">Lori</h2>
+      <p class="region-subtitle">The northern gem — UNESCO monasteries, deep canyons, and poetic heritage.</p>
+    </div>
 
-  <h3 class="subsection-title">Discover the Landmarks of Lori 🇦🇲</h3>
-  <div class="landmarks-grid">
-    <div class="landmark-card"><h4>Haghpat Monastery</h4><p>A UNESCO World Heritage Site, famous for its medieval Armenian architecture.</p></div>
-    <div class="landmark-card"><h4>Sanahin Monastery</h4><p>An ancient monastery known for its beautiful architecture and rich history.</p></div>
-    <div class="landmark-card"><h4>Akhtala Monastery-Fortress</h4><p>A historic monastery featuring impressive medieval frescoes and fortress walls.</p></div>
-    <div class="landmark-card"><h4>Odzun Church</h4><p>A remarkable 6th-century church surrounded by beautiful mountain scenery.</p></div>
-    <div class="landmark-card"><h4>Kobayr Monastery</h4><p>A picturesque medieval monastery built into a mountainside.</p></div>
-    <div class="landmark-card"><h4>Lori Berd Fortress</h4><p>The remains of a medieval fortress overlooking the Dzoraget River gorge.</p></div>
-    <div class="landmark-card"><h4>Dsegh and Hovhannes Tumanyan Sites</h4><p>Discover the birthplace and heritage of Armenia's famous poet Hovhannes Tumanyan.</p></div>
-    <div class="landmark-card"><h4>Stepanavan Dendropark</h4><p>A beautiful botanical park filled with trees, plants, and peaceful walking paths.</p></div>
-    <div class="landmark-card"><h4>Debed Canyon</h4><p>A spectacular canyon with dramatic landscapes, rivers, and historic monasteries.</p></div>
-    <div class="landmark-card"><h4>Zarni-Parni Caves and Viewpoints</h4><p>Explore historic cave structures and enjoy panoramic views of the surrounding mountains.</p></div>
-  </div>
+    <h3 class="subsection-title">Discover the Landmarks of Lori 🇦🇲</h3>
 
-  <div class="photo-grid grid-mosaic">
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/haghpat.jpg?v=1796584172" alt="Haghpat"><div class="photo-caption">Haghpat Monastery</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/sanahin.jpg?v=1796584172" alt="Sanahin"><div class="photo-caption">Sanahin Monastery</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/kobayr.jpg?v=1796584162" alt="Kobayr"><div class="photo-caption">Kobayr Monastery</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/tumanyan.jpg?v=1796584162" alt="Tumanyan"><div class="photo-caption">Hovhannes Tumanyan Sites</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/debed.jpg?v=1796584162" alt="Debed"><div class="photo-caption">Debed Canyon</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/dendropark.jpg?v=1796584162" alt="Dendropark"><div class="photo-caption">Stepanavan Dendropark</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/lori_berd.jpg?v=1796584162" alt="Lori Berd"><div class="photo-caption">Lori Berd Fortress</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/odzun.jpg?v=1796584162" alt="Odzun"><div class="photo-caption">Odzun Church</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/zarni.jpg?v=1796584162" alt="Zarni"><div class="photo-caption">Zarni-Parni Caves</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/aghtala.jpg?v=1796584172" alt="Akhtala"><div class="photo-caption">Akhtala Monastery</div></div>
+    <div class="mixed-layout">
+      <div class="side-photos">
+        <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/haghpat.jpg?v=1796584172" alt="Haghpat"></div>
+        <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/sanahin.jpg?v=1796584172" alt="Sanahin"></div>
+      </div>
+      <div class="center-content">
+        <ul class="point-list">
+          <li><strong>Haghpat Monastery:</strong> A UNESCO World Heritage Site, famous for its medieval Armenian architecture.</li>
+          <li><strong>Sanahin Monastery:</strong> An ancient monastery known for its beautiful architecture and rich history.</li>
+          <li><strong>Akhtala Monastery-Fortress:</strong> A historic monastery featuring impressive medieval frescoes and fortress walls.</li>
+          <li><strong>Odzun Church:</strong> A remarkable 6th-century church surrounded by beautiful mountain scenery.</li>
+          <li><strong>Kobayr Monastery:</strong> A picturesque medieval monastery built into a mountainside.</li>
+          <li><strong>Lori Berd Fortress:</strong> The remains of a medieval fortress overlooking the Dzoraget River gorge.</li>
+          <li><strong>Dsegh and Hovhannes Tumanyan Sites:</strong> Discover the birthplace and heritage of Armenia's famous poet Hovhannes Tumanyan.</li>
+          <li><strong>Stepanavan Dendropark:</strong> A beautiful botanical park filled with trees, plants, and peaceful walking paths.</li>
+          <li><strong>Debed Canyon:</strong> A spectacular canyon with dramatic landscapes, rivers, and historic monasteries.</li>
+          <li><strong>Zarni-Parni Caves and Viewpoints:</strong> Explore historic cave structures and enjoy panoramic views of the surrounding mountains.</li>
+        </ul>
+      </div>
+      <div class="side-photos">
+        <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/kobayr.jpg?v=1796584162" alt="Kobayr"></div>
+        <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/odzun.jpg?v=1796584162" alt="Odzun"></div>
+      </div>
+    </div>
+
+    <div class="photo-grid grid-mosaic">
+      <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/debed.jpg?v=1796584162" alt="Debed"><div class="photo-caption">Debed Canyon</div></div>
+      <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/dendropark.jpg?v=1796584162" alt="Dendropark"><div class="photo-caption">Stepanavan Dendropark</div></div>
+      <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/lori_berd.jpg?v=1796584162" alt="Lori Berd"><div class="photo-caption">Lori Berd Fortress</div></div>
+      <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/tumanyan.jpg?v=1796584162" alt="Tumanyan"><div class="photo-caption">Hovhannes Tumanyan Sites</div></div>
+      <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/zarni.jpg?v=1796584162" alt="Zarni"><div class="photo-caption">Zarni-Parni Caves</div></div>
+      <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/aghtala.jpg?v=1796584172" alt="Akhtala"><div class="photo-caption">Akhtala Monastery</div></div>
+      <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/haghpat.jpg?v=1796584172" alt="Haghpat"><div class="photo-caption">Haghpat Monastery</div></div>
+    </div>
   </div>
-</section>
+</div>
 
 <!-- SHIRAK -->
-<section class="section region-section alt" id="shirak">
-  <div class="section-header">
-    <h2 class="section-title">Shirak</h2>
-    <p class="section-subtitle">The cultural capital of the north — Gyumri's charm and ancient heritage.</p>
-  </div>
+<div class="region-bg alt" id="shirak">
+  <div class="region">
+    <div class="region-header">
+      <h2 class="region-title">Shirak</h2>
+      <p class="region-subtitle">The cultural capital of the north — Gyumri's charm and ancient heritage.</p>
+    </div>
 
-  <h3 class="subsection-title">Discover the Landmarks of Shirak 🇦🇲</h3>
-  <div class="landmarks-grid">
-    <div class="landmark-card"><h4>Gyumri's Historic Kumayri District</h4><p>Explore charming old streets, traditional architecture, and historic buildings.</p></div>
-    <div class="landmark-card"><h4>Black Fortress (Sev Berd)</h4><p>A historic circular fortress offering beautiful views of Gyumri.</p></div>
-    <div class="landmark-card"><h4>Vardanants Square</h4><p>The central square of Gyumri, surrounded by important historic buildings and churches.</p></div>
-    <div class="landmark-card"><h4>Marmashen Monastery</h4><p>A beautiful medieval monastery set in peaceful countryside.</p></div>
-    <div class="landmark-card"><h4>Harichavank Monastery</h4><p>A historic monastery known for its impressive Armenian architecture.</p></div>
-    <div class="landmark-card"><h4>Yererouk Basilica</h4><p>An ancient early Christian basilica and important archaeological monument.</p></div>
-    <div class="landmark-card"><h4>Lake Arpi National Park</h4><p>A beautiful natural area known for its lake, wildlife, and birdwatching.</p></div>
-    <div class="landmark-card"><h4>Artik's Historic Churches</h4><p>Discover ancient churches built from Armenia's famous pink and black tuff stone.</p></div>
-  </div>
+    <h3 class="subsection-title">Discover the Landmarks of Shirak 🇦🇲</h3>
 
-  <div class="photo-grid grid-wide">
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/kumayri.jpg?v=1796584678" alt="Kumayri"><div class="photo-caption">Kumayri District</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/vardanats.jpg?v=1796584678" alt="Vardanants"><div class="photo-caption">Vardanants Square</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/sev_berd.jpg?v=1796584678" alt="Sev Berd"><div class="photo-caption">Black Fortress</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/harijavank.jpg?v=1796584678" alt="Harichavank"><div class="photo-caption">Harichavank Monastery</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/marmarashen.jpg?v=1796584678" alt="Marmashen"><div class="photo-caption">Marmashen Monastery</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/yereruk.jpg?v=1796584678" alt="Yererouk"><div class="photo-caption">Yererouk Basilica</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/Arpi-lich-4.jpg?v=1796584679" alt="Lake Arpi"><div class="photo-caption">Lake Arpi National Park</div></div>
+    <div class="mixed-layout">
+      <div class="side-photos">
+        <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/kumayri.jpg?v=1796584678" alt="Kumayri"></div>
+        <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/sev_berd.jpg?v=1796584678" alt="Sev Berd"></div>
+      </div>
+      <div class="center-content">
+        <ul class="point-list">
+          <li><strong>Gyumri's Historic Kumayri District:</strong> Explore charming old streets, traditional architecture, and historic buildings.</li>
+          <li><strong>Black Fortress (Sev Berd):</strong> A historic circular fortress offering beautiful views of Gyumri.</li>
+          <li><strong>Vardanants Square:</strong> The central square of Gyumri, surrounded by important historic buildings and churches.</li>
+          <li><strong>Marmashen Monastery:</strong> A beautiful medieval monastery set in peaceful countryside.</li>
+          <li><strong>Harichavank Monastery:</strong> A historic monastery known for its impressive Armenian architecture.</li>
+          <li><strong>Yererouk Basilica:</strong> An ancient early Christian basilica and important archaeological monument.</li>
+          <li><strong>Lake Arpi National Park:</strong> A beautiful natural area known for its lake, wildlife, and birdwatching.</li>
+          <li><strong>Artik's Historic Churches:</strong> Discover ancient churches built from Armenia's famous pink and black tuff stone.</li>
+        </ul>
+      </div>
+      <div class="side-photos">
+        <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/vardanats.jpg?v=1796584678" alt="Vardanants"></div>
+        <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/marmarashen.jpg?v=1796584678" alt="Marmashen"></div>
+      </div>
+    </div>
+
+    <div class="photo-grid grid-wide">
+      <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/harijavank.jpg?v=1796584678" alt="Harichavank"><div class="photo-caption">Harichavank Monastery</div></div>
+      <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/yereruk.jpg?v=1796584678" alt="Yererouk"><div class="photo-caption">Yererouk Basilica</div></div>
+      <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/Arpi-lich-4.jpg?v=1796584679" alt="Lake Arpi"><div class="photo-caption">Lake Arpi National Park</div></div>
+      <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/kumayri.jpg?v=1796584678" alt="Kumayri"><div class="photo-caption">Kumayri District</div></div>
+      <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/sev_berd.jpg?v=1796584678" alt="Sev Berd"><div class="photo-caption">Black Fortress</div></div>
+      <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/vardanats.jpg?v=1796584678" alt="Vardanants"><div class="photo-caption">Vardanants Square</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- VIDEO SECTION 5 -->
+<section class="video-section">
+  <h2 class="video-section-title">Armenian Spirit</h2>
+  <p class="video-section-sub">Feel the soul of Armenia through its landscapes and culture.</p>
+  <div class="video-grid">
+    <div class="video-item"><video src="https://cdn.shopify.com/videos/c/o/v/bf7eafd78ca442a9a9d4604e6af419d5.mp4" autoplay muted loop playsinline></video></div>
+    <div class="video-item"><video src="https://cdn.shopify.com/videos/c/o/v/09786aa34d004630852f70a07fc4cab9.mov" autoplay muted loop playsinline></video></div>
+    <div class="video-item"><video src="https://cdn.shopify.com/videos/c/o/v/23f1b6b4872340d3b168e58320618084.mp4" autoplay muted loop playsinline></video></div>
+    <div class="video-item"><video src="https://cdn.shopify.com/videos/c/o/v/d8edb386e5834088b7d1721e94ebff97.mov" autoplay muted loop playsinline></video></div>
   </div>
 </section>
 
 <!-- SYUNIK -->
-<section class="section region-section cream" id="syunik">
-  <div class="section-header">
-    <h2 class="section-title">Syunik</h2>
-    <p class="section-subtitle">The southern wonderland — dramatic gorges, cliff monasteries, and ancient mysteries.</p>
-  </div>
+<div class="region-bg cream" id="syunik">
+  <div class="region">
+    <div class="region-header">
+      <h2 class="region-title">Syunik</h2>
+      <p class="region-subtitle">The southern wonderland — dramatic gorges, cliff monasteries, and ancient mysteries.</p>
+    </div>
 
-  <h3 class="subsection-title">Discover the Landmarks of Syunik 🇦🇲</h3>
-  <div class="landmarks-grid">
-    <div class="landmark-card"><h4>Tatev Monastery</h4><p>A magnificent medieval monastery perched on a cliff, surrounded by breathtaking mountain views.</p></div>
-    <div class="landmark-card"><h4>Wings of Tatev</h4><p>One of the world's longest reversible aerial tramways, offering spectacular views of the Vorotan Gorge.</p></div>
-    <div class="landmark-card"><h4>Khndzoresk Cave Village and Suspension Bridge</h4><p>Explore ancient cave dwellings and cross an impressive suspension bridge.</p></div>
-    <div class="landmark-card"><h4>Zorats Karer (Karahunj)</h4><p>An ancient archaeological site featuring mysterious standing stones.</p></div>
-    <div class="landmark-card"><h4>Vorotnavank Monastery</h4><p>A historic monastery overlooking the beautiful Vorotan Gorge.</p></div>
-    <div class="landmark-card"><h4>Halidzor Fortress</h4><p>The remains of a historic fortress with scenic views of the surrounding mountains.</p></div>
-    <div class="landmark-card"><h4>Shaki Waterfall</h4><p>A beautiful waterfall surrounded by impressive natural scenery.</p></div>
-    <div class="landmark-card"><h4>Devil's Bridge</h4><p>A natural rock formation with pools and mineral springs in the Vorotan Gorge.</p></div>
-    <div class="landmark-card"><h4>Goris Historic Town and Cave Settlements</h4><p>Discover traditional stone houses, charming streets, and ancient cave dwellings.</p></div>
-    <div class="landmark-card"><h4>Meghri's Historic Churches</h4><p>Explore beautiful old churches and the town's unique architectural heritage.</p></div>
-  </div>
+    <h3 class="subsection-title">Discover the Landmarks of Syunik 🇦🇲</h3>
 
-  <div class="photo-grid grid-mosaic">
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/TATEV.jpg?v=1796585405" alt="Tatev"><div class="photo-caption">Tatev Monastery</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/wings.jpg?v=1796585391" alt="Wings of Tatev"><div class="photo-caption">Wings of Tatev</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/khndoresk.jpg?v=1796585391" alt="Khndzoresk"><div class="photo-caption">Khndzoresk Cave Village</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/zorats_karer.webp?v=1796585391" alt="Zorats Karer"><div class="photo-caption">Zorats Karer</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/vorotnavank-monastery.jpg?v=1796585392" alt="Vorotnavank"><div class="photo-caption">Vorotnavank Monastery</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/satani_kamurj.jpg?v=1796585391" alt="Devil's Bridge"><div class="photo-caption">Devil's Bridge</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/shaqi.jpg?v=1796585391" alt="Shaki"><div class="photo-caption">Shaki Waterfall</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/halidzor.jpg?v=1796585391" alt="Halidzor"><div class="photo-caption">Halidzor Fortress</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/goris.jpg?v=1796585391" alt="Goris"><div class="photo-caption">Goris Historic Town</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/old.jpg?v=1796585391" alt="Old Syunik"><div class="photo-caption">Ancient Syunik</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/meghri.jpg?v=1796585391" alt="Meghri"><div class="photo-caption">Meghri</div></div>
+    <div class="mixed-layout">
+      <div class="side-photos">
+        <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/TATEV.jpg?v=1796585405" alt="Tatev"></div>
+        <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/wings.jpg?v=1796585391" alt="Wings of Tatev"></div>
+      </div>
+      <div class="center-content">
+        <ul class="point-list">
+          <li><strong>Tatev Monastery:</strong> A magnificent medieval monastery perched on a cliff, surrounded by breathtaking mountain views.</li>
+          <li><strong>Wings of Tatev:</strong> One of the world's longest reversible aerial tramways, offering spectacular views of the Vorotan Gorge.</li>
+          <li><strong>Khndzoresk Cave Village and Suspension Bridge:</strong> Explore ancient cave dwellings and cross an impressive suspension bridge.</li>
+          <li><strong>Zorats Karer (Karahunj):</strong> An ancient archaeological site featuring mysterious standing stones.</li>
+          <li><strong>Vorotnavank Monastery:</strong> A historic monastery overlooking the beautiful Vorotan Gorge.</li>
+          <li><strong>Halidzor Fortress:</strong> The remains of a historic fortress with scenic views of the surrounding mountains.</li>
+          <li><strong>Shaki Waterfall:</strong> A beautiful waterfall surrounded by impressive natural scenery.</li>
+          <li><strong>Devil's Bridge:</strong> A natural rock formation with pools and mineral springs in the Vorotan Gorge.</li>
+          <li><strong>Goris Historic Town and Cave Settlements:</strong> Discover traditional stone houses, charming streets, and ancient cave dwellings.</li>
+          <li><strong>Meghri's Historic Churches:</strong> Explore beautiful old churches and the town's unique architectural heritage.</li>
+        </ul>
+      </div>
+      <div class="side-photos">
+        <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/khndoresk.jpg?v=1796585391" alt="Khndzoresk"></div>
+        <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/zorats_karer.webp?v=1796585391" alt="Zorats Karer"></div>
+      </div>
+    </div>
+
+    <div class="photo-grid grid-mosaic">
+      <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/vorotnavank-monastery.jpg?v=1796585392" alt="Vorotnavank"><div class="photo-caption">Vorotnavank Monastery</div></div>
+      <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/satani_kamurj.jpg?v=1796585391" alt="Devil's Bridge"><div class="photo-caption">Devil's Bridge</div></div>
+      <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/shaqi.jpg?v=1796585391" alt="Shaki"><div class="photo-caption">Shaki Waterfall</div></div>
+      <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/halidzor.jpg?v=1796585391" alt="Halidzor"><div class="photo-caption">Halidzor Fortress</div></div>
+      <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/goris.jpg?v=1796585391" alt="Goris"><div class="photo-caption">Goris Historic Town</div></div>
+      <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/meghri.jpg?v=1796585391" alt="Meghri"><div class="photo-caption">Meghri</div></div>
+      <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/old.jpg?v=1796585391" alt="Old Syunik"><div class="photo-caption">Ancient Syunik</div></div>
+    </div>
   </div>
-</section>
+</div>
 
 <!-- TAVUSH -->
-<section class="section region-section alt" id="tavush">
-  <div class="section-header">
-    <h2 class="section-title">Tavush</h2>
-    <p class="section-subtitle">Armenia's green paradise — forests, lakes, and hidden medieval monasteries.</p>
-    <p class="subsection-intro">Discover Tavush, a region of green forests, peaceful lakes, hidden monasteries, and breathtaking natural landscapes. A perfect destination for anyone who loves history and nature. 🌿</p>
-  </div>
+<div class="region-bg alt" id="tavush">
+  <div class="region">
+    <div class="region-header">
+      <h2 class="region-title">Tavush</h2>
+      <p class="region-subtitle">Armenia's green paradise — forests, lakes, and hidden medieval monasteries.</p>
+      <p class="region-intro">Discover Tavush, a region of green forests, peaceful lakes, hidden monasteries, and breathtaking natural landscapes. A perfect destination for anyone who loves history and nature. 🌿</p>
+    </div>
 
-  <h3 class="subsection-title">Discover the Landmarks of Tavush 🇦🇲</h3>
-  <div class="landmarks-grid">
-    <div class="landmark-card"><h4>Haghartsin Monastery</h4><p>A beautiful medieval monastery hidden among the green forests of Dilijan.</p></div>
-    <div class="landmark-card"><h4>Goshavank Monastery</h4><p>A historic monastery famous for its beautiful stone carvings and architecture.</p></div>
-    <div class="landmark-card"><h4>Lake Parz</h4><p>A peaceful forest lake surrounded by lush greenery, perfect for relaxing and enjoying nature.</p></div>
-    <div class="landmark-card"><h4>Lastiver</h4><p>A magical natural destination with waterfalls, caves, forests, and wooden cabins.</p></div>
-    <div class="landmark-card"><h4>Makaravank Monastery</h4><p>An impressive medieval monastery known for its detailed stone decorations.</p></div>
-    <div class="landmark-card"><h4>Jukhtakvank Monastery</h4><p>A small historic monastery surrounded by the peaceful forests of Dilijan.</p></div>
-    <div class="landmark-card"><h4>Matosavank Monastery</h4><p>A hidden medieval monastery nestled in the forest near Dilijan.</p></div>
-    <div class="landmark-card"><h4>Aghavnavank Monastery</h4><p>A historic monastery surrounded by beautiful woodland scenery.</p></div>
-    <div class="landmark-card"><h4>Berd Fortress</h4><p>Explore the historic fortress and the heritage of the town of Berd.</p></div>
-    <div class="landmark-card"><h4>Nor Varagavank</h4><p>A medieval monastery known for its distinctive architecture and scenic mountain surroundings.</p></div>
-  </div>
+    <h3 class="subsection-title">Discover the Landmarks of Tavush 🇦🇲</h3>
 
-  <div class="photo-grid grid-compact">
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/haghartsin.jpg?v=1796585898" alt="Haghartsin"><div class="photo-caption">Haghartsin Monastery</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/goshavank.jpg?v=1796585898" alt="Goshavank"><div class="photo-caption">Goshavank Monastery</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/lastiver.jpg?v=1796585898" alt="Lastiver"><div class="photo-caption">Lastiver</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/parz.jpg?v=1796585898" alt="Parz"><div class="photo-caption">Lake Parz</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/makaravank.jpg?v=1796585898" alt="Makaravank"><div class="photo-caption">Makaravank Monastery</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/aghavnavank.jpg?v=1796585898" alt="Aghavnavank"><div class="photo-caption">Aghavnavank Monastery</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/jukhtak.jpg?v=1796585898" alt="Jukhtakvank"><div class="photo-caption">Jukhtakvank Monastery</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/matosavank.jpg?v=1796585899" alt="Matosavank"><div class="photo-caption">Matosavank Monastery</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/lori_berd.webp?v=1796585899" alt="Berd"><div class="photo-caption">Berd Fortress</div></div>
+    <div class="mixed-layout">
+      <div class="side-photos">
+        <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/haghartsin.jpg?v=1796585898" alt="Haghartsin"></div>
+        <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/goshavank.jpg?v=1796585898" alt="Goshavank"></div>
+      </div>
+      <div class="center-content">
+        <ul class="point-list">
+          <li><strong>Haghartsin Monastery:</strong> A beautiful medieval monastery hidden among the green forests of Dilijan.</li>
+          <li><strong>Goshavank Monastery:</strong> A historic monastery famous for its beautiful stone carvings and architecture.</li>
+          <li><strong>Lake Parz:</strong> A peaceful forest lake surrounded by lush greenery, perfect for relaxing and enjoying nature.</li>
+          <li><strong>Lastiver:</strong> A magical natural destination with waterfalls, caves, forests, and wooden cabins.</li>
+          <li><strong>Makaravank Monastery:</strong> An impressive medieval monastery known for its detailed stone decorations.</li>
+          <li><strong>Jukhtakvank Monastery:</strong> A small historic monastery surrounded by the peaceful forests of Dilijan.</li>
+          <li><strong>Matosavank Monastery:</strong> A hidden medieval monastery nestled in the forest near Dilijan.</li>
+          <li><strong>Aghavnavank Monastery:</strong> A historic monastery surrounded by beautiful woodland scenery.</li>
+          <li><strong>Berd Fortress:</strong> Explore the historic fortress and the heritage of the town of Berd.</li>
+          <li><strong>Nor Varagavank:</strong> A medieval monastery known for its distinctive architecture and scenic mountain surroundings.</li>
+        </ul>
+      </div>
+      <div class="side-photos">
+        <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/lastiver.jpg?v=1796585898" alt="Lastiver"></div>
+        <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/parz.jpg?v=1796585898" alt="Parz"></div>
+      </div>
+    </div>
+
+    <div class="photo-grid grid-compact">
+      <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/makaravank.jpg?v=1796585898" alt="Makaravank"><div class="photo-caption">Makaravank Monastery</div></div>
+      <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/aghavnavank.jpg?v=1796585898" alt="Aghavnavank"><div class="photo-caption">Aghavnavank Monastery</div></div>
+      <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/jukhtak.jpg?v=1796585898" alt="Jukhtakvank"><div class="photo-caption">Jukhtakvank Monastery</div></div>
+      <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/matosavank.jpg?v=1796585899" alt="Matosavank"><div class="photo-caption">Matosavank Monastery</div></div>
+      <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/lori_berd.webp?v=1796585899" alt="Berd"><div class="photo-caption">Berd Fortress</div></div>
+      <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/haghartsin.jpg?v=1796585898" alt="Haghartsin"><div class="photo-caption">Haghartsin Monastery</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- VIDEO SECTION 6 -->
+<section class="video-section alt">
+  <h2 class="video-section-title">Armenian Wonders</h2>
+  <p class="video-section-sub">Journey through Armenia's most enchanting destinations.</p>
+  <div class="video-grid">
+    <div class="video-item"><video src="https://cdn.shopify.com/videos/c/o/v/d4bf3aea0b444d089a9ca9a7192490bf.mov" autoplay muted loop playsinline></video></div>
+    <div class="video-item"><video src="https://cdn.shopify.com/videos/c/o/v/8e5f02d8c6c843509bdb961e4411ee8d.mov" autoplay muted loop playsinline></video></div>
+    <div class="video-item"><video src="https://cdn.shopify.com/videos/c/o/v/0d37c5eb43cb49988608931ab04500de.mov" autoplay muted loop playsinline></video></div>
+    <div class="video-item"><video src="https://cdn.shopify.com/videos/c/o/v/50b04a61f2f74ba29d41aee9a4068b19.mov" autoplay muted loop playsinline></video></div>
   </div>
 </section>
 
 <!-- VAYOTS DZOR -->
-<section class="section region-section" id="vayots">
-  <div class="section-header">
-    <h2 class="section-title">Vayots Dzor</h2>
-    <p class="section-subtitle">The land of red rocks, ancient wineries, and dramatic canyons.</p>
-    <p class="subsection-intro">Discover Vayots Dzor, a region of red-rock mountains, ancient monasteries, beautiful waterfalls, historic villages, and traditional Armenian winemaking. A wonderful destination for history lovers and nature explorers. 🍷🏔️</p>
-  </div>
+<div class="region-bg" id="vayots">
+  <div class="region">
+    <div class="region-header">
+      <h2 class="region-title">Vayots Dzor</h2>
+      <p class="region-subtitle">The land of red rocks, ancient wineries, and dramatic canyons.</p>
+      <p class="region-intro">Discover Vayots Dzor, a region of red-rock mountains, ancient monasteries, beautiful waterfalls, historic villages, and traditional Armenian winemaking. A wonderful destination for history lovers and nature explorers. 🍷🏔️</p>
+    </div>
 
-  <h3 class="subsection-title">Discover the Landmarks of Vayots Dzor 🇦🇲</h3>
-  <div class="landmarks-grid">
-    <div class="landmark-card"><h4>Noravank Monastery</h4><p>A beautiful medieval monastery surrounded by dramatic red rock cliffs.</p></div>
-    <div class="landmark-card"><h4>Areni-1 Cave</h4><p>An important archaeological site where one of the world's oldest known wineries was discovered.</p></div>
-    <div class="landmark-card"><h4>Areni Wine Region</h4><p>Discover Armenian winemaking traditions, local vineyards, and wine tasting experiences.</p></div>
-    <div class="landmark-card"><h4>Jermuk Waterfall</h4><p>A picturesque waterfall surrounded by beautiful mountain scenery.</p></div>
-    <div class="landmark-card"><h4>Jermuk Gallery of Mineral Waters</h4><p>A popular place to discover Jermuk's famous natural mineral waters.</p></div>
-    <div class="landmark-card"><h4>Smbataberd Fortress</h4><p>An impressive medieval fortress located on a mountain ridge with panoramic views.</p></div>
-    <div class="landmark-card"><h4>Tsakhats Kar Monastery</h4><p>An ancient monastery complex hidden among the mountains.</p></div>
-    <div class="landmark-card"><h4>Spitakavor Monastery</h4><p>A peaceful medieval monastery known for its beautiful stone architecture.</p></div>
-    <div class="landmark-card"><h4>Orbelian Caravanserai</h4><p>A historic roadside inn that once welcomed merchants travelling along the Silk Road.</p></div>
-    <div class="landmark-card"><h4>Yeghegis Historic Sites</h4><p>Explore medieval churches, ancient cemeteries, and the rich history of this charming village.</p></div>
-  </div>
+    <h3 class="subsection-title">Discover the Landmarks of Vayots Dzor 🇦🇲</h3>
 
-  <div class="photo-grid grid-wide">
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/NORAVANK.jpg?v=1796591424" alt="Noravank"><div class="photo-caption">Noravank Monastery</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/winery.jpg?v=1796591421" alt="Winery"><div class="photo-caption">Areni Wine Region</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/waterfall.jpg?v=1796591419" alt="Waterfall"><div class="photo-caption">Jermuk Waterfall</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/areni.jpg?v=1796591419" alt="Areni"><div class="photo-caption">Areni Village</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/eghnik.jpg?v=1796591419" alt="Yeghegis"><div class="photo-caption">Yeghegis</div></div>
-    <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/yeghegis.jpg?v=1796591419" alt="Vayots Landscape"><div class="photo-caption">Vayots Dzor Landscape</div></div>
+    <div class="mixed-layout">
+      <div class="side-photos">
+        <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/NORAVANK.jpg?v=1796591424" alt="Noravank"></div>
+        <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/winery.jpg?v=1796591421" alt="Winery"></div>
+      </div>
+      <div class="center-content">
+        <ul class="point-list">
+          <li><strong>Noravank Monastery:</strong> A beautiful medieval monastery surrounded by dramatic red rock cliffs.</li>
+          <li><strong>Areni-1 Cave:</strong> An important archaeological site where one of the world's oldest known wineries was discovered.</li>
+          <li><strong>Areni Wine Region:</strong> Discover Armenian winemaking traditions, local vineyards, and wine tasting experiences.</li>
+          <li><strong>Jermuk Waterfall:</strong> A picturesque waterfall surrounded by beautiful mountain scenery.</li>
+          <li><strong>Jermuk Gallery of Mineral Waters:</strong> A popular place to discover Jermuk's famous natural mineral waters.</li>
+          <li><strong>Smbataberd Fortress:</strong> An impressive medieval fortress located on a mountain ridge with panoramic views.</li>
+          <li><strong>Tsakhats Kar Monastery:</strong> An ancient monastery complex hidden among the mountains.</li>
+          <li><strong>Spitakavor Monastery:</strong> A peaceful medieval monastery known for its beautiful stone architecture.</li>
+          <li><strong>Orbelian Caravanserai:</strong> A historic roadside inn that once welcomed merchants travelling along the Silk Road.</li>
+          <li><strong>Yeghegis Historic Sites:</strong> Explore medieval churches, ancient cemeteries, and the rich history of this charming village.</li>
+        </ul>
+      </div>
+      <div class="side-photos">
+        <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/waterfall.jpg?v=1796591419" alt="Waterfall"></div>
+        <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/areni.jpg?v=1796591419" alt="Areni"></div>
+      </div>
+    </div>
+
+    <div class="photo-grid grid-mosaic">
+      <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/NORAVANK.jpg?v=1796591424" alt="Noravank"><div class="photo-caption">Noravank Monastery</div></div>
+      <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/winery.jpg?v=1796591421" alt="Winery"><div class="photo-caption">Areni Wine Region</div></div>
+      <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/waterfall.jpg?v=1796591419" alt="Waterfall"><div class="photo-caption">Jermuk Waterfall</div></div>
+      <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/areni.jpg?v=1796591419" alt="Areni"><div class="photo-caption">Areni Village</div></div>
+      <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/eghnik.jpg?v=1796591419" alt="Yeghegis"><div class="photo-caption">Yeghegis</div></div>
+      <div class="photo-item"><img src="https://cdn.shopify.com/s/files/1/0853/7007/7417/files/yeghegis.jpg?v=1796591419" alt="Vayots Landscape"><div class="photo-caption">Vayots Dzor Landscape</div></div>
+    </div>
   </div>
-</section>
+</div>
 
 <!-- INTERESTING FACTS -->
 <section class="facts-section" id="facts">
-  <h2 class="section-title">Interesting Facts About Armenia and Armenians</h2>
+  <h2 class="region-title">Interesting Facts About Armenia and Armenians</h2>
   <p class="facts-intro">Armenia is a country full of ancient history, beautiful landscapes, unique traditions, and warm hospitality. Located in the South Caucasus, it is known for its rich cultural heritage, delicious cuisine, historic monasteries, and proud people. Armenian culture is shaped by centuries of history, religion, music, art, literature, and traditions. Armenians around the world continue to preserve their language, celebrate their heritage, and share their culture with new generations.</p>
 
   <div class="fact-item">
@@ -1102,4 +1322,3 @@
 
 </body>
 </html>
-
